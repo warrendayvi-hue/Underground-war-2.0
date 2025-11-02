@@ -1,0 +1,121 @@
+╔════════════════════════════════════════╗
+║         MARBLE KINGDOMS - TURN  42     ║
+╚════════════════════════════════════════╝
+
+Kingdom Status:
+───────────────────────────────────────
+● Ruby - Territory:  156 | Strategy: Aggressive
+● Sapphire - Territory:  142 | Strategy: Balanced
+● Emerald - Territory:   98 | Strategy: Defensive
+● Topaz - Territory:  127 | Strategy: Aggressive
+● Amethyst - Territory:   89 | Strategy: Balanced
+● Aquamarine - Territory:  112 | Strategy: Defensive
+───────────────────────────────────────
+
+........●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+.......●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+......●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+.....●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+....●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+...●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+..●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+.●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●.
+●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●..
+●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●...
+
+Legend:
+  ● = Kingdom territory (colored in actual game)
+  . = Neutral/unclaimed land
+
+In the actual game, each ● symbol is colored:
+  - Red marbles for Ruby Kingdom
+  - Blue marbles for Sapphire Kingdom
+  - Green marbles for Emerald Kingdom
+  - Yellow marbles for Topaz Kingdom
+  - Magenta marbles for Amethyst Kingdom
+  - Cyan marbles for Aquamarine Kingdom
+
+The game updates every 300ms, showing kingdoms expanding
+and fighting for territory in real-time!
+
+═══════════════════════════════════════════════════════
+
+Example Game Flow:
+
+Turn 1:  Kingdoms spawn at random locations
+Turn 10: Kingdoms begin to expand outward
+Turn 25: First conflicts as territories meet
+Turn 50: Major battles, some kingdoms weakened
+Turn 75: Dominant kingdoms emerge
+Turn 100: Final showdown between survivors
+Turn 120: WINNER DECLARED!
+
+═══════════════════════════════════════════════════════
+
+╔════════════════════════════════════════╗
+║            GAME OVER!                  ║
+╚════════════════════════════════════════╝
+
+Ruby Kingdom has conquered the realm!
+Territory controlled: 487 cells
+Turns taken: 118
+
+═══════════════════════════════════════════════════════
+
+Game Statistics Example:
+
+Initial State:
+  - 6 kingdoms
+  - 800 total cells (40x20)
+  - Each kingdom starts with 1 cell
+
+Mid-Game (Turn 50):
+  - 4 kingdoms remaining
+  - 750 cells claimed
+  - 50 cells neutral
+
+End-Game (Turn 118):
+  - 1 kingdom remaining
+  - 800 cells claimed
+  - Winner: Ruby Kingdom (Aggressive strategy)
+
+═══════════════════════════════════════════════════════
+
+Strategy Comparison:
+
+Aggressive Kingdoms:
+  ✓ Fast early expansion
+  ✓ High combat success rate
+  ✗ May overextend borders
+  ✗ Vulnerable to coordinated attacks
+
+Balanced Kingdoms:
+  ✓ Steady growth
+  ✓ Adaptable to situations
+  ✓ Good survival rate
+  ✗ May be outpaced early
+
+Defensive Kingdoms:
+  ✓ Strong borders
+  ✓ High late-game survival
+  ✗ Slow expansion
+  ✗ Can be surrounded
+
+═══════════════════════════════════════════════════════
+
+Typical Game Duration:
+  - Small Game (30x15):  50-100 turns (~15-30 seconds)
+  - Standard Game (40x20): 100-200 turns (~30-60 seconds)
+  - Large Game (60x30): 200-400 turns (~60-120 seconds)
+
+Note: Duration depends on AI strategies and random combat outcomes!

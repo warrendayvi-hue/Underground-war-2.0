@@ -1,0 +1,297 @@
+╔════════════════════════════════════════════════════════════════╗
+║              MARBLE KINGDOMS - PROJECT STRUCTURE               ║
+╚════════════════════════════════════════════════════════════════╝
+
+📁 marble_kingdoms/
+│
+├── 🎮 GAME SOURCE CODE
+│   ├── main.cpp                    # Entry point, menu system
+│   ├── Game.cpp / Game.h           # Game engine, AI logic
+│   ├── Map.cpp / Map.h             # Grid management, rendering
+│   ├── Kingdom.cpp / Kingdom.h     # Kingdom data, strategies
+│   └── Cell.cpp / Cell.h           # Cell data structure
+│
+├── 🔨 BUILD FILES
+│   ├── Makefile                    # Unix build configuration
+│   ├── build.sh                    # Linux/macOS build script
+│   └── build.bat                   # Windows build script
+│
+├── 📚 DOCUMENTATION
+│   ├── README.md                   # Main project readme
+│   ├── MARBLE_KINGDOMS_README.md   # Complete game manual
+│   ├── QUICK_START.md              # Quick reference guide
+│   ├── GETTING_STARTED.md          # Beginner's guide
+│   ├── GAME_EXAMPLE.txt            # Visual examples
+│   ├── PROJECT_SUMMARY.md          # Technical overview
+│   ├── PROJECT_STRUCTURE.txt       # This file
+│   └── CHANGELOG.md                # Version history
+│
+└── 🎯 OTHER
+    ├── nations_roleplay_2_auto_paint.lua  # Unrelated Lua script
+    └── .git/                       # Git repository
+
+═══════════════════════════════════════════════════════════════════
+
+CLASS HIERARCHY & RELATIONSHIPS
+
+┌─────────────────────────────────────────────────────────────────┐
+│                            main.cpp                             │
+│                         (Entry Point)                           │
+│                                                                 │
+│  • Displays menu                                                │
+│  • Creates Game instance                                        │
+│  • Handles user input                                           │
+└────────────────────────────┬────────────────────────────────────┘
+                             │ creates
+                             ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                          Game Class                             │
+│                       (Game Controller)                         │
+│                                                                 │
+│  • Game loop                                                    │
+│  • Turn processing                                              │
+│  • AI decision making                                           │
+│  • Combat resolution                                            │
+│  • Win condition checking                                       │
+└──────────────┬──────────────────────────┬───────────────────────┘
+               │ contains                 │ contains
+               ▼                          ▼
+┌──────────────────────────┐   ┌──────────────────────────┐
+│      Map Class           │   │   Kingdom Class          │
+│   (Grid Manager)         │   │  (Kingdom Data)          │
+│                          │   │                          │
+│  • 2D grid of cells      │   │  • ID, name, color       │
+│  • ANSI rendering        │   │  • Territory count       │
+│  • Territory counting    │   │  • AI strategy           │
+│  • Adjacent queries      │   │  • Alive status          │
+└──────────┬───────────────┘   └──────────────────────────┘
+           │ contains
+           ▼
+┌──────────────────────────┐
+│      Cell Class          │
+│   (Cell Data)            │
+│                          │
+│  • Owner (kingdom ID)    │
+│  • Strength value        │
+│  • Position (x, y)       │
+│  • Neutral check         │
+└──────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════
+
+DATA FLOW
+
+1. INITIALIZATION
+   ┌──────┐
+   │ main │ → Creates Game instance
+   └──────┘
+      ↓
+   ┌──────┐
+   │ Game │ → Creates Map and Kingdoms
+   └──────┘
+      ↓
+   ┌──────┐
+   │ Map  │ → Creates 2D grid of Cells
+   └──────┘
+
+2. GAME LOOP (Each Turn)
+   ┌──────────────────────────────────────┐
+   │ Game::processTurn()                  │
+   │  1. Update territory counts          │
+   │  2. For each kingdom:                │
+   │     - Find expansion candidates      │
+   │     - Expand based on strategy       │
+   │     - Resolve combat                 │
+   │  3. Check win conditions             │
+   │  4. Display map                      │
+   └──────────────────────────────────────┘
+
+3. RENDERING
+   ┌──────┐
+   │ Game │ → Calls Map::display()
+   └──────┘
+      ↓
+   ┌──────┐
+   │ Map  │ → Iterates through Cells
+   └──────┘
+      ↓
+   ┌──────┐
+   │ Cell │ → Returns owner ID
+   └──────┘
+      ↓
+   ┌──────┐
+   │ Map  │ → Converts to ANSI color
+   └──────┘
+      ↓
+   Terminal displays colored marbles
+
+═══════════════════════════════════════════════════════════════════
+
+COMPILATION FLOW
+
+Source Files                    Object Files         Executable
+┌──────────┐                   ┌──────────┐
+│ main.cpp │ ──── compile ───→ │ main.o   │
+└──────────┘                   └──────────┘
+┌──────────┐                   ┌──────────┐
+│ Game.cpp │ ──── compile ───→ │ Game.o   │
+└──────────┘                   └──────────┘
+┌──────────┐                   ┌──────────┐         ┌──────────────┐
+│ Map.cpp  │ ──── compile ───→ │ Map.o    │ ─┐      │              │
+└──────────┘                   └──────────┘  │      │              │
+┌──────────┐                   ┌──────────┐  ├─link→│ marble_      │
+│Kingdom.cpp│ ─── compile ───→ │Kingdom.o │  │      │ kingdoms     │
+└──────────┘                   └──────────┘  │      │              │
+┌──────────┐                   ┌──────────┐  │      │              │
+│ Cell.cpp │ ──── compile ───→ │ Cell.o   │ ─┘      └──────────────┘
+└──────────┘                   └──────────┘
+
+═══════════════════════════════════════════════════════════════════
+
+FILE DEPENDENCIES
+
+main.cpp
+  └─ includes Game.h
+       └─ includes Map.h, Kingdom.h
+            └─ Map.h includes Cell.h, Kingdom.h
+            └─ Kingdom.h (standalone)
+            └─ Cell.h (standalone)
+
+Dependency Graph:
+  main.cpp → Game.h → Map.h → Cell.h
+                   → Kingdom.h
+
+═══════════════════════════════════════════════════════════════════
+
+MEMORY LAYOUT (Runtime)
+
+Stack:
+  ┌─────────────────────┐
+  │ main()              │
+  │  └─ Game game       │ ← Game object
+  └─────────────────────┘
+
+Heap (via unique_ptr):
+  ┌─────────────────────┐
+  │ Kingdom objects     │ ← 6-8 kingdoms
+  └─────────────────────┘
+
+Game Object Contains:
+  ┌─────────────────────────────────┐
+  │ Map map                         │
+  │  └─ vector<vector<Cell>> grid  │ ← 2D grid
+  │                                 │
+  │ vector<unique_ptr<Kingdom>>    │ ← Kingdom pointers
+  │                                 │
+  │ int turnNumber                  │
+  │ bool gameOver                   │
+  │ mt19937 rng                     │
+  └─────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════
+
+EXECUTION FLOW
+
+1. Program Start
+   └─ main() called
+
+2. Menu Display
+   └─ User selects game mode
+
+3. Game Creation
+   └─ Game constructor
+      ├─ Create Map
+      ├─ Initialize Kingdoms
+      └─ Place kingdoms on map
+
+4. Game Loop
+   └─ While not game over:
+      ├─ Process turn
+      │  ├─ Update territories
+      │  ├─ Expand kingdoms
+      │  └─ Resolve combat
+      ├─ Display map
+      ├─ Check win conditions
+      └─ Sleep 300ms
+
+5. Game Over
+   ├─ Display winner
+   └─ Return to menu
+
+6. Exit
+   └─ Clean up and exit
+
+═══════════════════════════════════════════════════════════════════
+
+BUILD SYSTEM OPTIONS
+
+Option 1: Automated Build Script
+  ./build.sh (Linux/macOS)
+  build.bat (Windows)
+  
+Option 2: Make
+  make          # Compile
+  make run      # Compile and run
+  make clean    # Clean build files
+
+Option 3: Manual
+  g++ -std=c++11 -Wall -Wextra -O2 -o marble_kingdoms \
+      main.cpp Game.cpp Map.cpp Kingdom.cpp Cell.cpp
+
+═══════════════════════════════════════════════════════════════════
+
+DOCUMENTATION GUIDE
+
+For...                          Read...
+────────────────────────────────────────────────────────────────
+Quick start                     QUICK_START.md
+First-time setup                GETTING_STARTED.md
+Complete manual                 MARBLE_KINGDOMS_README.md
+Technical details               PROJECT_SUMMARY.md
+Visual examples                 GAME_EXAMPLE.txt
+Project overview                README.md
+Version history                 CHANGELOG.md
+File structure                  PROJECT_STRUCTURE.txt (this file)
+
+═══════════════════════════════════════════════════════════════════
+
+CODE STATISTICS
+
+Lines of Code by File:
+  main.cpp        ~70 lines
+  Game.cpp        ~245 lines
+  Map.cpp         ~130 lines
+  Kingdom.cpp     ~60 lines
+  Cell.cpp        ~35 lines
+  ────────────────────────
+  Total:          ~540 lines
+
+Header Files:
+  Game.h          ~40 lines
+  Map.h           ~35 lines
+  Kingdom.h       ~35 lines
+  Cell.h          ~30 lines
+  ────────────────────────
+  Total:          ~140 lines
+
+Grand Total:      ~680 lines of code
+
+═══════════════════════════════════════════════════════════════════
+
+FEATURES SUMMARY
+
+✅ Turn-based simulation
+✅ 6-8 AI kingdoms
+✅ 3 AI strategies
+✅ Grid-based map
+✅ ANSI color display
+✅ Combat system
+✅ Win conditions
+✅ Multiple game modes
+✅ Cross-platform
+✅ No external dependencies
+✅ Comprehensive documentation
+
+═══════════════════════════════════════════════════════════════════
+
+END OF PROJECT STRUCTURE
